@@ -29,3 +29,13 @@ javac -d appmodules --module-source-path appsrc appsrc/appstart/appstart/mymodap
 ```
 java --module-path appmodules -m appstart/appstart.mymodappdemo.MyModAppDemo
 ```
+
+# Requires transitive
+
+```
+javac -d appmodules --module-source-path appsrc appsrc/appstart/appstart/mymodappdemo/MyModAppDemo.java
+```
+
+```
+java --module-path appmodules -m appstart/appstart.mymodappdemo.MyModAppDemo
+```
