@@ -18,3 +18,18 @@ javac --module-path appmodules -d appmodules/appstart appsrc/appstart/module-inf
 java --module-path appmodules -m appstart/appstart.mymodappdemo.MyModAppDemo
 ```
 
+# JAR
+
+```
+mkdir applib
+
+cd ../
+
+jar --create --file=mymodapp/applib/appfuncs.jar -C mymodapp/appmodules/appfuncs .
+
+jar --create --file=mymodapp/applib/appstart.jar --main-class=appstart.mymodappdemo.MyModAppDemo -C mymodapp/appmodules/appstart .
+
+jlink --launcher MyModApp=appstart --module-path mymodapp/applib --add-modules appstart --output mylinkedmodapp
+
+java -p mymodapp/applib -m appstart
+```
